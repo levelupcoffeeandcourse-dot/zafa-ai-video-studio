@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZAFA AI VIDEO STUDIO</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#0b0d12;color:white;
+ font-family:Arial,sans-serif;padding:20px;
+}
+.container{max-width:650px;margin:auto}
+header{text-align:center;padding:25px 0}
+.logo{font-size:30px;font-weight:bold;color:#a78bfa}
+.sub{color:#999;font-size:13px}
+h1{font-size:27px;margin-bottom:8px}
+.panel{
+ background:#171b25;padding:20px;
+ border:1px solid #303746;border-radius:16px;
+ margin-top:20px;
+}
+.tabs{display:flex;gap:10px}
+button{
+ border:0;border-radius:10px;padding:13px;
+ cursor:pointer;font-weight:bold;
+}
+.tab{flex:1;background:#292e3b;color:#ddd}
+.tab.active{background:#8055dc;color:white}
+label{display:block;margin:18px 0 8px}
+textarea,select{
+ width:100%;padding:14px;border-radius:10px;
+ border:1px solid #41495a;background:#0e1119;
+ color:white;font-size:15px;
+}
+textarea{height:120px;resize:vertical}
+.upload{
+ border:2px dashed #555;padding:25px;
+ text-align:center;border-radius:12px;
+ color:#aaa;
+}
+.upload input{width:100%;margin-top:12px}
+#preview{width:100%;margin-top:12px;border-radius:10px;display:none}
+.generate{
+ width:100%;margin-top:22px;
+ background:linear-gradient(90deg,#7046cf,#a855f7);
+ color:white;font-size:17px;padding:17px;
+}
+.note{font-size:12px;color:#999;line-height:1.6}
+footer{text-align:center;color:#666;padding:30px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+<div class="logo">✦ ZAFA AI</div>
+<div class="sub">PERSONAL AI VIDEO GENERATOR</div>
+</header>
+
+<h1>Create AI Videos</h1>
+<p class="sub">Turn your ideas into amazing AI videos.</p>
+
+<div class="panel">
+<div class="tabs">
+<button class="tab active" id="textTab" onclick="setMode('text')">Text to Video</button>
+<button class="tab" id="imageTab" onclick="setMode('image')">Image to Video</button>
+</div>
+
+<label>Video Description / Prompt</label>
+<textarea id="prompt" placeholder="Describe your dream video..."></textarea>
+
+<div id="uploadArea" style="display:none">
+<label>Upload Your Image</label>
+<div class="upload">
+Pilih foto dari iPhone
+<input type="file" id="photo" accept="image/*" onchange="previewImage(event)">
+<img id="preview">
+</div>
+</div>
+
+<label>Video Ratio</label>
+<select id="ratio">
+<option value="9:16">9:16 - TikTok / Reels</option>
+<option value="16:9">16:9 - YouTube</option>
+<option value="1:1">1:1 - Instagram</option>
+</select>
+
+<label>Video Duration</label>
+<select id="duration">
+<option value="5">5 Seconds</option>
+<option value="10">10 Seconds</option>
+</select>
+
+<button class="generate" onclick="generateVideo()">
+✦ GENERATE VIDEO
+</button>
+
+<p class="note" id="status">
+AI engine belum dihubungkan. Tahap selanjutnya adalah menghubungkan mesin AI video.
+</p>
+</div>
+
+<footer>
+ZAFA AI VIDEO STUDIO © 2026
+<br>Created for Creative Education
+</footer>
+
+</div>
+
+<script>
+let mode="text";
+
+function setMode(value){
+ mode=value;
+ document.getElementById("textTab").classList.toggle("active",value==="text");
+ document.getElementById("imageTab").classList.toggle("active",value==="image");
+ document.getElementById("uploadArea").style.display=
+ value==="image"?"block":"none";
+}
+
+function previewImage(event){
+ const file=event.target.files[0];
+ if(file){
+ const img=document.getElementById("preview");
+ img.src=URL.createObjectURL(file);
+ img.style.display="block";
+ }
+}
+
+function generateVideo(){
+ const prompt=document.getElementById("prompt").value;
+ if(!prompt.trim()){
+ alert("Masukkan deskripsi video terlebih dahulu!");
+ return;
+ }
+ if(mode==="image"&&!document.getElementById("photo").files.length){
+ alert("Silakan upload foto terlebih dahulu!");
+ return;
+ }
+ document.getElementById("status").innerText=
+ "Tampilan berhasil! Mesin AI akan dihubungkan pada tahap berikutnya.";
+}
+</script>
+</body>
+</html>
